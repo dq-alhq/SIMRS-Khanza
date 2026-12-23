@@ -175,8 +175,6 @@ public final class RMDataCatatanObservasiRuangOperasi extends javax.swing.JDialo
     private void initComponents() {
 
         LoadHTML = new widget.editorpane();
-        LoadHTML.setBorder(null);
-        LoadHTML.setName("LoadHTML"); // NOI18N
         jPopupMenu1 = new widget.PopupMenu();
         MnCatatanObservasiRuangOK = new widget.MenuItem();
         JK = new widget.TextBox();
@@ -241,7 +239,11 @@ public final class RMDataCatatanObservasiRuangOperasi extends javax.swing.JDialo
         jLabel35 = new widget.Label();
         jLabel13 = new widget.Label();
         Keterangan = new widget.TextBox();
+        BtnSoap = new widget.Button();
         ChkInput = new widget.CekBox();
+
+        LoadHTML.setBorder(null);
+        LoadHTML.setName("LoadHTML"); // NOI18N
 
         jPopupMenu1.setName("jPopupMenu1"); // NOI18N
 
@@ -446,7 +448,6 @@ public final class RMDataCatatanObservasiRuangOperasi extends javax.swing.JDialo
         DTPCari1.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "17-06-2026" }));
         DTPCari1.setDisplayFormat("dd-MM-yyyy");
         DTPCari1.setName("DTPCari1"); // NOI18N
-        DTPCari1.setOpaque(false);
         DTPCari1.setPreferredSize(new java.awt.Dimension(95, 23));
         panelGlass9.add(DTPCari1);
 
@@ -460,7 +461,6 @@ public final class RMDataCatatanObservasiRuangOperasi extends javax.swing.JDialo
         DTPCari2.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "17-06-2026" }));
         DTPCari2.setDisplayFormat("dd-MM-yyyy");
         DTPCari2.setName("DTPCari2"); // NOI18N
-        DTPCari2.setOpaque(false);
         DTPCari2.setPreferredSize(new java.awt.Dimension(95, 23));
         panelGlass9.add(DTPCari2);
 
@@ -556,7 +556,6 @@ public final class RMDataCatatanObservasiRuangOperasi extends javax.swing.JDialo
         Tanggal.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "17-06-2026" }));
         Tanggal.setDisplayFormat("dd-MM-yyyy");
         Tanggal.setName("Tanggal"); // NOI18N
-        Tanggal.setOpaque(false);
         Tanggal.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyPressed(java.awt.event.KeyEvent evt) {
                 TanggalKeyPressed(evt);
@@ -803,6 +802,16 @@ public final class RMDataCatatanObservasiRuangOperasi extends javax.swing.JDialo
         });
         FormInput.add(Keterangan);
         Keterangan.setBounds(84, 100, 705, 23);
+
+        BtnSoap.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/tasksgroup.png"))); // NOI18N
+        BtnSoap.setName("BtnSoap"); // NOI18N
+        BtnSoap.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BtnSoapActionPerformed(evt);
+            }
+        });
+        FormInput.add(BtnSoap);
+        BtnSoap.setBounds(790, 70, 40, 23);
 
         PanelInput.add(FormInput, java.awt.BorderLayout.CENTER);
 
@@ -1464,6 +1473,25 @@ public final class RMDataCatatanObservasiRuangOperasi extends javax.swing.JDialo
         Valid.pindah(evt,SPO,BtnSimpan);
     }//GEN-LAST:event_KeteranganKeyPressed
 
+    private void BtnSoapActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnSoapActionPerformed
+        if (TNoRw.getText().trim().equals("")) {
+            JOptionPane.showMessageDialog(null, "Maaf, silahkan anda pilih dulu pasien...!!!");
+            TNoRw.requestFocus();
+        } else {
+            DlgPilihPemeriksaan dlg = new DlgPilihPemeriksaan(this, TNoRw.getText());
+            dlg.setVisible(true);
+            PilihPemeriksaan p = dlg.getSelectedItem();
+            if (p != null) {
+                // Map Vital Signs
+                TD.setText(p.getTensi());
+                RR.setText(p.getRespirasi());
+                Suhu.setText(p.getSuhuTubuh());
+                GCS.setText(p.getGcs());
+                SPO.setText(p.getSpo2());
+            }
+        }
+    }//GEN-LAST:event_BtnSoapActionPerformed
+
     /**
     * @param args the command line arguments
     */
@@ -1481,7 +1509,6 @@ public final class RMDataCatatanObservasiRuangOperasi extends javax.swing.JDialo
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private widget.editorpane LoadHTML;
     private widget.Button BtnAll;
     private widget.Button BtnBatal;
     private widget.Button BtnCari;
@@ -1490,6 +1517,7 @@ public final class RMDataCatatanObservasiRuangOperasi extends javax.swing.JDialo
     private widget.Button BtnKeluar;
     private widget.Button BtnPrint;
     private widget.Button BtnSimpan;
+    private widget.Button BtnSoap;
     private widget.CekBox ChkInput;
     private widget.CekBox ChkKejadian;
     private widget.Tanggal DTPCari1;
@@ -1503,6 +1531,7 @@ public final class RMDataCatatanObservasiRuangOperasi extends javax.swing.JDialo
     private widget.TextBox KdPetugas;
     private widget.TextBox Keterangan;
     private widget.Label LCount;
+    private widget.editorpane LoadHTML;
     private widget.ComboBox Menit;
     private widget.MenuItem MnCatatanObservasiRuangOK;
     private widget.TextBox NmPetugas;
